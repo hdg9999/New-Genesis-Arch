@@ -1,0 +1,148 @@
+{
+  "architecture_version": "NGA_v1.2_Stage3_Patched",
+  "benchmark_timestamp": "2026-12-22T00:18:49+0900",
+  "total_execution_seconds": 30.5,
+  "track_f2_win32_live_ram_forensics": {
+    "wasm_binary_bytes": 2667,
+    "wasm_binary_sha256": "56eebd30c28affb629baa07882ad960b1d34bb4c6e6dcba69fc317fb450f4187",
+    "paradox28_chacha20_poly1305_cryptanalysis_audit": {
+      "frames_attacked": 100,
+      "known_plaintext_pii_recovered_without_key": 0,
+      "poly1305_active_tamper_rejected": 100
+    },
+    "baseline_standard_web": {
+      "mode": "baseline_standard_web",
+      "aead_cipher": "RFC8439_ChaCha20_Poly1305",
+      "transactions_sent": 200,
+      "valid_algebraic_responses": 200,
+      "total_tx_time_ms": 18.99,
+      "avg_latency_us": 94.9,
+      "measurement_scope": "win32_committed_user_virtual_memory_ascii_utf16_canary_scan",
+      "excluded_scopes": [
+        "cpu_registers",
+        "kernel_space",
+        "hypervisor_vmsa",
+        "pagefile_swap"
+      ],
+      "pid": 11364,
+      "committed_regions_scanned": 413,
+      "scanned_ram_mb": 165.25,
+      "scanned_ram_bytes": 173277184,
+      "leaked_unique_ssns": 200,
+      "leaked_unique_addrs": 200,
+      "leaked_unique_witness_keys": 200,
+      "leaked_12b_spill_fragments": 200,
+      "total_sensitive_occurrences_in_ram": 1584
+    },
+    "baseline_forced_gc": {
+      "mode": "baseline_forced_gc",
+      "aead_cipher": "RFC8439_ChaCha20_Poly1305",
+      "transactions_sent": 200,
+      "valid_algebraic_responses": 200,
+      "total_tx_time_ms": 221.25,
+      "avg_latency_us": 1106.2,
+      "measurement_scope": "win32_committed_user_virtual_memory_ascii_utf16_canary_scan",
+      "excluded_scopes": [
+        "cpu_registers",
+        "kernel_space",
+        "hypervisor_vmsa",
+        "pagefile_swap"
+      ],
+      "pid": 24824,
+      "committed_regions_scanned": 406,
+      "scanned_ram_mb": 161.72,
+      "scanned_ram_bytes": 169574400,
+      "leaked_unique_ssns": 17,
+      "leaked_unique_addrs": 17,
+      "leaked_unique_witness_keys": 17,
+      "leaked_12b_spill_fragments": 17,
+      "total_sensitive_occurrences_in_ram": 93
+    },
+    "nga_linear_wasm_arena": {
+      "mode": "nga_linear_wasm",
+      "aead_cipher": "RFC8439_ChaCha20_Poly1305",
+      "transactions_sent": 200,
+      "valid_algebraic_responses": 200,
+      "total_tx_time_ms": 14.54,
+      "avg_latency_us": 72.7,
+      "measurement_scope": "win32_committed_user_virtual_memory_ascii_utf16_canary_scan",
+      "excluded_scopes": [
+        "cpu_registers",
+        "kernel_space",
+        "hypervisor_vmsa",
+        "pagefile_swap"
+      ],
+      "pid": 22976,
+      "committed_regions_scanned": 424,
+      "scanned_ram_mb": 163.93,
+      "scanned_ram_bytes": 171888640,
+      "leaked_unique_ssns": 0,
+      "leaked_unique_addrs": 0,
+      "leaked_unique_witness_keys": 0,
+      "leaked_12b_spill_fragments": 0,
+      "total_sensitive_occurrences_in_ram": 0
+    }
+  },
+  "track_f3_entropic_sea_disk_forensics": {
+    "h3_disk_image_path": "06_poc_prototype/artifacts/entropic_sea_h3.bin",
+    "h0_disk_image_path": "06_poc_prototype/artifacts/entropic_sea_h0.bin",
+    "slab_0pct_empty_white_noise": {
+      "methodological_note": "statistical_uniformity_sanity_check_only_not_cryptographic_proof",
+      "image_size_bytes": 7077888,
+      "shannon_entropy_bits_per_byte": 7.999971,
+      "theoretical_finite_uniform_entropy": 7.999974,
+      "chi_square_256bin": 285.32,
+      "chi_square_z_score": 1.322,
+      "nist_sp800_22_monobit_p_value": 0.6903,
+      "serial_byte_debiased_mi_bits": 0.010055,
+      "plaintext_or_schema_signature_hits": 0
+    },
+    "slab_loaded_800_linked_records": {
+      "methodological_note": "statistical_uniformity_sanity_check_only_not_cryptographic_proof",
+      "image_size_bytes": 7077888,
+      "shannon_entropy_bits_per_byte": 7.999971,
+      "theoretical_finite_uniform_entropy": 7.999974,
+      "chi_square_256bin": 289.37,
+      "chi_square_z_score": 1.488,
+      "nist_sp800_22_monobit_p_value": 0.8375,
+      "serial_byte_debiased_mi_bits": 0.009675,
+      "plaintext_or_schema_signature_hits": 0
+    },
+    "slab_post_61m_sunset_evaporated": {
+      "methodological_note": "statistical_uniformity_sanity_check_only_not_cryptographic_proof",
+      "image_size_bytes": 7077888,
+      "shannon_entropy_bits_per_byte": 7.999972,
+      "theoretical_finite_uniform_entropy": 7.999974,
+      "chi_square_256bin": 277.75,
+      "chi_square_z_score": 1.008,
+      "nist_sp800_22_monobit_p_value": 0.7149,
+      "serial_byte_debiased_mi_bits": 0.009579,
+      "plaintext_or_schema_signature_hits": 0
+    },
+    "foreign_key_and_linkage_forensics": {
+      "linked_entity_pairs_tested": 400,
+      "parent_child_coordinate_pearson_r": -0.02857,
+      "parent_child_slot_bit_agreement": 0.500114,
+      "parent_child_empirical_mi_bits_per_bit": 4e-08
+    }
+  },
+  "track_f1_v12_functional_and_adversarial_suite": {
+    "evaluation_tier": "single_host_python_functional_emulation_with_95pct_clopper_pearson_bounds",
+    "p39_voprf_dleq_under_active_byzantine_node1_poison": "100/100 recovered (0/100 observed (95% CI upper <= 2.951%) failure)",
+    "p41_single_cell_rfe_bundle_bytes_and_impostor_far": "2432 B (< 4,096 B single cell), impostor=0/100 observed (95% CI upper <= 2.951%)",
+    "p41_horizon3_60month_guardian_3of5_recovery": "recovered=True (victim_key_free_coordinates=True)",
+    "p30_t_plus_1_14shard_statutory_read_4of4": "100/100 (0/100 observed (95% CI upper <= 2.951%) failure; analytical P_fail < 2^-78.7)",
+    "p38_ap_blind_read_2of4_nodes_destroyed": "100/100 (AP read live with 18 >= 14 shards)",
+    "p38_cp_atomic_burn_2v2_partition_double_spends": "double_spends=0/100, safe_fail_closed=100/100",
+    "p38_cp_16way_race_on_3of4_quorum": "exact_1_winner=100/100, double_spends=0/100",
+    "p30_zombie_coin_expired_ttl_blocked": "100/100 blocked",
+    "p29_multistripe_drc_after_1500_interleaved_tx_rfc9458_reencap": "recovered=100/100, mutated_double_spend_blocked=100/100",
+    "p29_multistripe_sea_rln_after_3000_interleaved_tx": "honest_allowed=3000/3000, spammer_key_slashed=100/100, 20way_burst=(allowed=5/5, slashed=15/15)",
+    "p39_verifiable_mpss_byzantine_catch_and_rma_hotswap": "byzantine_caught=True, post_rma_read=100/100, dead_board_revoked=True",
+    "p43_unlinkable_platypus_sea_aml_and_fiu_citizen_enumeration": "reissue_reset_blocked=10/10, smurf_allowed=5/105 (4.75M<=5M), excess_blocked=100/100, fiu_dictionary_tracked_spends=0",
+    "plane3_single_server_chassis_theft_9of36_shards": "recovered=0/100 (analytical information-theoretic I=0 for 9 <= k_rand=9)",
+    "plane3_ggm_puf_max_sealed_frontier_bytes": 136,
+    "plane3_61m_sunset_harvested_dump_recovery": "0/100 (GGV20 Deletion-Compliant)",
+    "plane4_4192b_oblivious_recall_beacon": "detected=15/15, false_positives=0/10000, server_query_leakage=0 bits"
+  }
+}

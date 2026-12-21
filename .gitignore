@@ -1,0 +1,49 @@
+# ==============================================================================
+# New Genesis Architecture (NGA) — Git Ignore Rules
+# ==============================================================================
+
+# Python bytecode & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+ENV/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Generated multi-megabyte random white-noise binary slab dumps
+# (regenerated automatically by `python 06_poc_prototype/run_all_verifications.py`;
+#  JSON verification reports and tiny .wasm reference binaries remain tracked)
+06_poc_prototype/artifacts/*.bin
+
+# Node.js / Web PoC dependencies & logs
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Secrets & local environment overrides
+.env
+.env.*
+*.pem
+*.key
+
+# OS, OneDrive & Editor temporary files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+~$*
+*.tmp
+*.bak
+*.swp
+*.swo
+.vscode/
+.idea/

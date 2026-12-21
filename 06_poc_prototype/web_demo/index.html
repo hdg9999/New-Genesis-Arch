@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Genesis Architecture (NGA) v1.2 — Interactive WebAssembly Lab</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="title-group">
+          <h1>New Genesis Architecture (NGA) v1.2 — Interactive Lab</h1>
+          <p class="subtitle">"저장한 건 언젠간 털린다" — 무회원DB · 무신원인가 · Wasm 즉시 휘발 · 백색소음 영속 아키텍처 실증 데모</p>
+        </div>
+        <div class="badge-row">
+          <span class="badge ok" id="browserStorageBadge">Browser Disk/Cookie: 0 Bytes</span>
+          <span class="badge cyan" id="wasmStatusBadge">Loading Wasm...</span>
+          <span class="badge warn">$0 Static GitHub Pages</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="tab-sea">
+        1. Entropic Sea &amp; 쿼럼
+        <small>백색소음 저장 · AP/CP 장애 분리 · 61개월 일몰</small>
+      </button>
+      <button class="tab-btn" data-tab="tab-rln">
+        2. 무로그인 Sea-RLN &amp; AML
+        <small>6번째 스팸 보증금 처형 · FIU 여권 역추적 방어</small>
+      </button>
+      <button class="tab-btn" data-tab="tab-logistics">
+        3. 512B Sphinx-SURB 물류
+        <small>무주소 단일 QR · 캠프 PUF 재래핑 · 무식별 반품</small>
+      </button>
+      <button class="tab-btn" data-tab="tab-wasm">
+        4. 라이브 Wasm 메모리 포렌식
+        <small>JS 평문 유출 vs ChaCha20-Poly1305 Wasm 0x00 증발</small>
+      </button>
+    </nav>
+
+    <!-- ==================== TAB 1: ENTROPIC SEA ==================== -->
+    <section id="tab-sea" class="tab-panel active">
+      <div class="dev-callout">
+        <strong>💻 웹 개발자 직관 번역 (원칙 1·4 &amp; v1.2 AP/CP 이중 일관성):</strong>
+        RDB 테이블과 외래키를 없애고 4대의 이기종 서버(총 36개 스트라이프) 백색소음 배열 속에 다항식 조각을 녹입니다.
+        <strong>① 서버 1대를 통째로 훔쳐도(9개 샤드 &le; 난수 차수 9)</strong> 정보이론적 유출량은 <code>0 bits</code>이며,
+        <strong>② v1.2 보정에 따라 2대가 완파되어도 불변 계약서 열람(<code>BlindRead</code>, 18 &ge; 14 교차 합의)은 <code>AP</code> 무중단으로 살아남는 반면, 코인 소각(<code>AtomicBurn</code>)은 <code>2:2</code> 분할 이중지불을 막기 위해 <code>3-of-4 CP Fail-Closed</code>로 안전 정지</strong>합니다!
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>백색소음 계약 용해 &amp; 4-노드 카오스 제어</h2>
+          <div class="form-row">
+            <div class="field">
+              <label>법정 5년 보관 계약 캡슐 원문 (PII 0B)</label>
+              <input type="text" id="seaOrderInput" value="ORD#2026|MACBOOK_PRO|2450000" />
+            </div>
+            <div class="field">
+              <label>사용자 즉석 증인 시드 (RAM 합성 후 휘발)</label>
+              <input type="text" id="seaWitnessInput" value="amber01-arctic04-falcon12" />
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <button class="btn btn-primary" id="btnSeaWrite">바다에 용해 (BlindWrite)</button>
+            <button class="btn btn-emerald" id="btnSeaReadAP">불변 계약 열람 (0-RTT AP Read)</button>
+            <button class="btn btn-danger" id="btnSeaTheft1">서버 1대 본체 탈취 해킹 (9/36 샤드)</button>
+          </div>
+
+          <h3>4-노드 물리 생존 스위치 (클릭하여 데이터센터 장애/분할 유발)</h3>
+          <div class="node-grid">
+            <div class="node-toggle" data-node="0">
+              <span>Node 1: x86 SEV-SNP + FPGA PUF</span>
+              <span class="node-status-dot">ONLINE (9 샤드)</span>
+            </div>
+            <div class="node-toggle" data-node="1">
+              <span>Node 2: ARM64 CCA + SmartMX PUF</span>
+              <span class="node-status-dot">ONLINE (9 샤드)</span>
+            </div>
+            <div class="node-toggle" data-node="2">
+              <span>Node 3: RISC-V Keystone + RO-PUF</span>
+              <span class="node-status-dot">ONLINE (9 샤드)</span>
+            </div>
+            <div class="node-toggle" data-node="3">
+              <span>Node 4: Security FPGA Arbiter PUF</span>
+              <span class="node-status-dot">ONLINE (9 샤드)</span>
+            </div>
+          </div>
+
+          <h3>상태 소각(3-of-4 CP) &amp; 61개월 법정 만료 일몰(GGV20)</h3>
+          <div class="form-row">
+            <div class="field">
+              <label>무기명 은닉 전자화폐 코인 널파이어</label>
+              <input type="text" id="seaCoinInput" value="BLIND_COIN_#7701" />
+            </div>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-outline" id="btnSeaBurnCP">코인 결제 소각 (1-RTT 3/4 CP)</button>
+            <button class="btn btn-danger" id="btnSeaSunset">61개월 도래 (GGM-PUF 키 영구 펑처)</button>
+          </div>
+
+          <div class="console-box" id="seaConsole"></div>
+        </div>
+
+        <div class="card">
+          <h2>실시간 슬랩 엔트로피 스캐너 (상위 256 슬롯 헥스 맵)</h2>
+          <div class="metrics-strip">
+            <div class="metric-box">
+              <div class="m-label">샤논 엔트로피 (이론 ~7.998)</div>
+              <div class="m-val good" id="seaEntropyVal">7.99800 bits/B</div>
+            </div>
+            <div class="metric-box">
+              <div class="m-label">256-Bin 카이제곱 (χ²)</div>
+              <div class="m-val" id="seaChiVal">255.0</div>
+            </div>
+            <div class="metric-box">
+              <div class="m-label">불변 읽기 (BlindRead)</div>
+              <div class="m-val good" id="seaApState">LIVE (AP)</div>
+            </div>
+            <div class="metric-box">
+              <div class="m-label">코인 소각 (AtomicBurn)</div>
+              <div class="m-val good" id="seaCpState">LIVE (CP)</div>
+            </div>
+          </div>
+          <div class="hex-grid" id="seaHexGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: SEA-RLN & AML ==================== -->
+    <section id="tab-rln" class="tab-panel">
+      <div class="dev-callout">
+        <strong>💻 웹 개발자 직관 번역 (원칙 2 무인가 스팸 처형 &amp; v1.2 여권 전수대입 방어):</strong>
+        로그인도 IP 차단(<code>Redis</code>)도 없는데 도배 봇을 어떻게 막을까요? 사용자는 1만 원 보증금 자물쇠(<code>g^a0</code>)가 걸린 익명 이용권으로 에포크당 5번까지 1차함수 직선 위의 점 1개씩만 찍어 보냅니다(점 1개만으론 기울기를 몰라 신원 노출 <code>0</code>). 하지만 <strong>6번째 스팸을 쏘는 순간 비둘기집 원리로 반드시 한 슬롯에 점 2개가 찍혀 직선이 완성되고, 서버가 즉시 비밀키 <code>a_0</code>를 역산해 보증금을 몰수</strong>합니다! 또한 <strong>v1.2의 발급-소비 은닉 분리</strong>로 FIU가 전 국민 여권번호를 다 대입해 봐도 익명 거래는 <code>0건</code> 추적됩니다.
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>무머클트리 Sea-RLN 6번째 스팸 보증금 즉시 처형기</h2>
+          <div class="metrics-strip">
+            <div class="metric-box">
+              <div class="m-label">현재 에포크 호출 수</div>
+              <div class="m-val" id="rlnCountVal">0 / 5 (할당량)</div>
+            </div>
+            <div class="metric-box">
+              <div class="m-label">익명 보증금 상태</div>
+              <div class="m-val good" id="rlnBondVal">10,000원 (보호 중)</div>
+            </div>
+            <div class="metric-box">
+              <div class="m-label">타 유저 인터리빙 트래픽</div>
+              <div class="m-val" id="rlnInterleaveVal">0건</div>
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <button class="btn btn-primary" id="btnRlnSend">익명 패킷 전송 (1~5회 정상 / 6회째 즉시 처형!)</button>
+            <button class="btn btn-outline" id="btnRlnInterleave">타 유저 트래픽 1,500건 섞기 (P29 테스트)</button>
+            <button class="btn btn-emerald" id="btnRlnReset">새 익명 패스 재발급</button>
+          </div>
+
+          <h3>v1.2 Unlinkable Platypus-Sea (쪼개기 세탁 &amp; FIU 전수 역추적 동시 방어)</h3>
+          <div class="form-row">
+            <div class="field">
+              <label>전자여권 정부 서명 식별자 (월 1회 발급 중복 방지용)</label>
+              <input type="text" id="amlPassportInput" value="KR-PASS-M99887766" />
+            </div>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-emerald" id="btnAmlIssue">월간 한도 지갑 개설 (2회 클릭 시 리셋 차단!)</button>
+            <button class="btn btn-primary" id="btnAmlSpend">950,000원 익명 결제 (6회째 500만 원 초과 차단)</button>
+            <button class="btn btn-danger" id="btnAmlFiuAttack">FIU 여권번호 2,000건 전수 대입 역추적 공격</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>실시간 대수 슬래싱 &amp; AML 감사 로그</h2>
+          <div class="console-box" id="rlnConsole" style="max-height: 360px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 512B SPHINX-SURB ==================== -->
+    <section id="tab-logistics" class="tab-panel">
+      <div class="dev-callout">
+        <strong>💻 웹 개발자 직관 번역 (중앙 운송장 DB 없는 양방향 실물 택배):</strong>
+        택배 상자에 이름·전화번호·주소를 인쇄하는 대신 <strong>정확히 <code>512 Bytes</code>짜리 단일 QR 코드(순방향 어니언 248B + 판매자 무식별 반송 SURB 216B + 수취 앵커 48B)</strong>만 붙입니다. 상자가 지역 캠프의 실제 컨베이어 물리 PUF 게이트를 통과할 때만 배차 섹터 코드가 확인되어 당번 기사의 4시간 시프트 보안칩(TEE)으로 동·호수가 재암호화되므로, 허브 몰카+GPS 조작 해커는 주소를 단 1건도 풀지 못합니다.
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>512-Byte 무주소 단일 QR 운송장 합성기</h2>
+          <div class="form-row">
+            <div class="field">
+              <label>구매 상품 SKU (쇼핑몰만 인지)</label>
+              <input type="text" id="logSku" value="SKU-LAPTOP-PRO16" />
+            </div>
+            <div class="field">
+              <label>캠프 배차 섹터 코드 (캠프 게이트만 인지)</label>
+              <input type="text" id="logSector" value="SEOUL-GANGNAM-SEC03" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label>최종 상세 동·호수 (당번 기사 TEE 화면에서만 일시 표시)</label>
+              <input type="text" id="logAddr" value="테헤란로 521 파르나스타워 1804호" />
+            </div>
+          </div>
+          <button class="btn btn-primary" id="btnBuildQr">512B Sphinx-SURB QR 패킷 재합성</button>
+
+          <div class="qr-wrap">
+            <canvas id="qrCanvas" width="198" height="198"></canvas>
+            <div style="flex:1; min-width:210px; font-size:0.82rem; color:var(--text-muted);">
+              <div><strong>[0..32)</strong> X25519 그룹 원소 α_fwd (매 홉 리블라인딩)</div>
+              <div><strong>[32..248)</strong> 순방향 어니언 (허브 → 캠프 섹터 → 동·호수)</div>
+              <div><strong>[248..464)</strong> 216B Physical SURB (무식별 반송·환불 블록)</div>
+              <div><strong>[464..512)</strong> 48B BLE/NFC 하드웨어 수취증명(PoD) 앵커</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>역할별 스캐너 시점 전환 (누가 무엇까지 볼 수 있는가?)</h2>
+          <div class="role-btns">
+            <button class="role-btn" data-role="merchant">🛒 판매 쇼핑몰</button>
+            <button class="role-btn" data-role="hub">🏭 권역 물류 허브</button>
+            <button class="role-btn active" data-role="camp">🔐 캠프 PUF 게이트</button>
+            <button class="role-btn" data-role="driver">🚚 배송기사 TEE</button>
+            <button class="role-btn" data-role="hacker">🕵️ 몰카+GPS 해커</button>
+            <button class="role-btn" data-role="return_driver">↩️ 불량 반품 SURB</button>
+          </div>
+          <div class="console-box" id="logisticsConsole"></div>
+
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>참여 주체</th>
+                <th>구매자 신원</th>
+                <th>구매 품목</th>
+                <th>배송 주소 (v1.2 정밀화)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>판매 쇼핑몰</td><td>❌ 0 bits</td><td>⭕ 출고 WIP만</td><td>❌ 0 bits</td></tr>
+              <tr><td>지역 캠프 게이트</td><td>❌ 0 bits</td><td>❌ 0 bits</td><td>△ 배차 섹터 코드만 (동·호수 비노출)</td></tr>
+              <tr><td>당번 배송기사</td><td>❌ 0 bits</td><td>❌ 0 bits</td><td>⚡ 배달 중 TEE RAM만 (완료 후 소거)</td></tr>
+              <tr><td>몰카+GPS 해커</td><td>❌ 0 bits</td><td>❌ 0 bits</td><td>❌ 0% (물리 캠프 PUF 미통과)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: LIVE WASM FORENSICS ==================== -->
+    <section id="tab-wasm" class="tab-panel">
+      <div class="dev-callout">
+        <strong>💻 웹 개발자 직관 번역 (원칙 3 초단기 휘발 — 실제 RFC 8439 ChaCha20-Poly1305 Wasm 구동!):</strong>
+        이 탭은 가짜 애니메이션이 아니라, 방금 브라우저에 로드된 <strong><code>2,667 Bytes</code>짜리 순수 <code>#[no_std]</code> WebAssembly 바이너리(<code>nga_wip_cell.wasm</code>)</strong>를 실제로 실행합니다! 일반 JS 객체로 주문을 처리하면 <code>obj = null</code>을 해도 힙 버퍼에 주민번호 평문이 남지만, NGA Wasm 선형 아레나는 <code>Poly1305</code> 태그 검증 → 인플레이스 복호화 → 대수 검증 → 재암호화 직후 <strong><code>65,536 Bytes</code> 전 영역을 <code>0x00</code>으로 즉시 증발</strong>시킵니다.
+      </div>
+
+      <div class="card" style="margin-bottom: 18px;">
+        <h2>4,096B RFC 8439 ChaCha20-Poly1305 암호화 트랜잭션 실행 &amp; 실시간 메모리 스캔</h2>
+        <div class="form-row">
+          <div class="field">
+            <label>공급가액 (원, 부가세 10% 대수 검증)</label>
+            <input type="number" id="wasmSupply" value="250000" />
+          </div>
+          <div class="field">
+            <label>민감 카나리 1: 주민등록번호</label>
+            <input type="text" id="wasmSsn" value="950321-1938472" />
+          </div>
+          <div class="field">
+            <label>민감 카나리 2: 거주지 상세주소</label>
+            <input type="text" id="wasmAddr" value="SEOUL_GANGNAM_521_18F" />
+          </div>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-emerald" id="btnRunWasm">실제 Wasm 실행 &amp; 64KB 전수 포렌식 스캔</button>
+          <button class="btn btn-danger" id="btnTamperWasm">1비트 암호문 위조 공격 (Poly1305 즉시 기각)</button>
+          <button class="btn btn-outline" id="btnHoldTxWasm">TX 링 소거 직전 상태 관찰 (재봉인 암호문만 존재)</button>
+        </div>
+
+        <div class="metrics-strip">
+          <div class="metric-box">
+            <div class="m-label">전통 JS 힙 풀 평문 검출</div>
+            <div class="m-val bad" id="jsLeakMetric">0건</div>
+          </div>
+          <div class="metric-box">
+            <div class="m-label">NGA Wasm 64KB 아레나 평문 검출</div>
+            <div class="m-val good" id="wasmLeakMetric">0건 (0 / 65,536 B)</div>
+          </div>
+          <div class="metric-box">
+            <div class="m-label">Wasm AEAD 검증·변환·소거 시간</div>
+            <div class="m-val" id="wasmTimeMetric">0.0 μs</div>
+          </div>
+        </div>
+        <div class="console-box" id="wasmConsole"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>❌ 일반 JS 런타임 할당 버퍼 (참조 해제 후 잔류 바이트)</h2>
+          <div class="hex-grid" id="jsHexGrid" style="grid-template-columns: repeat(8, 1fr);"></div>
+        </div>
+        <div class="card">
+          <h2>✅ NGA Wasm 선형 아레나 [0x0000..0x0100) 실시간 덤프</h2>
+          <div class="hex-grid" id="wasmHexGrid" style="grid-template-columns: repeat(8, 1fr);"></div>
+        </div>
+      </div>
+
+      <div class="dev-callout warn-callout" style="margin-top: 18px;">
+        <strong>⚠️ Paradox 36 &amp; 40 투명 공개 — 현행 상용 웹 브라우저(Chrome/Edge/Safari)와 클라우드 VM의 물리적 경계:</strong><br />
+        1) <strong>Wasm 선형 메모리 내부 및 서버 아레나</strong>는 위와 같이 응답 즉시 <code>0x00</code>으로 완벽히 영점화됩니다.<br />
+        2) 그러나 사용자가 지금 이 웹페이지의 <strong><code>&lt;input&gt;</code> 태그에 직접 타이핑한 문자열</strong>은 브라우저 V8 엔진의 불변 문자열(Immutable String) GC 힙과 OS 입력기(IME) 버퍼에 사본이 남으며, 웹페이지 권한으로는 OS의 <code>mlock()</code>(스왑 방지)이나 원시 생체 벡터 접근이 불가능합니다. 따라서 순수 웹 클라이언트는 호환/시연 계층으로 정의하며, 엄격한 Plane 0 단말 무잔류는 전용 네이티브/보안칩 클라이언트를 요구합니다.
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      New Genesis Architecture (NGA) v1.2 Reference Prototype • Zero Backend Cost ($0 Static WebAssembly) • RFC 8439 ChaCha20-Poly1305 Verified
+    </footer>
+  </div>
+
+  <script src="./nga_engine_v12.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
