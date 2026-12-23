@@ -277,7 +277,11 @@
     }
 
     blindWriteOrderAndChild(orderText, witnessStr) {
-      if (this.sunsetPunctured) throw new Error("에포크 키가 이미 영구 펑처(일몰)되었습니다.");
+      if (this.sunsetPunctured) {
+        const err = new Error("에포크 키가 이미 영구 펑처(일몰)되었습니다.");
+        err.code = "SUNSET_PUNCTURED";
+        throw err;
+      }
       const wOrder = ngaPrf(enc.encode(witnessStr), "NGA_ORDER_WIT", 32);
       const pBytes = new Uint8Array(28);
       const rawTxt = enc.encode(orderText);
@@ -386,6 +390,7 @@
         return {
           ok: false,
           mode: "CP_FAIL_CLOSED",
+          liveCount: liveNodes.length,
           msg: `생존 노드 ${liveNodes.length}/4대 (< 3대 쿼럼 미달): 2:2 네트워크 분할 이중지불 차단을 위해 상태 소각(AtomicBurn)을 즉시 안전 정지(Fail-Closed)했습니다! (반면 불변 계약 열람 BlindRead는 2대만 살아도 AP 정상 작동)`,
         };
       }
@@ -402,9 +407,21 @@
         }
       }
       if (matches >= 10) {
-        return { ok: false, mode: "DOUBLE_SPEND_BLOCKED", msg: `이미 소각된 코인입니다! (일치 스트라이프 ${matches}/${liveNodes.length * 9} >= 10 → 이중지불 차단)` };
+        return {
+          ok: false,
+          mode: "DOUBLE_SPEND_BLOCKED",
+          matches,
+          totalStripes: liveNodes.length * 9,
+          msg: `이미 소각된 코인입니다! (일치 스트라이프 ${matches}/${liveNodes.length * 9} >= 10 → 이중지불 차단)`,
+        };
       }
-      return { ok: true, mode: "CP_COMMITTED", msg: `1-RTT (${liveNodes.length}/4 쿼럼, ${liveNodes.length * 9} 스트라이프) 원자적 코인 소각 승인 완료!` };
+      return {
+        ok: true,
+        mode: "CP_COMMITTED",
+        liveCount: liveNodes.length,
+        totalStripes: liveNodes.length * 9,
+        msg: `1-RTT (${liveNodes.length}/4 쿼럼, ${liveNodes.length * 9} 스트라이프) 원자적 코인 소각 승인 완료!`,
+      };
     }
 
     puncture61stMonth() {
@@ -517,24 +534,49 @@
     issueMonthlyAML(passportId) {
       const issNf = toHex(ngaPrf(this.fiuKey, "ISSUE_ONLY|" + passportId + "|2026-12", 16));
       if (this.burnedIssuanceNfs.has(issNf)) {
-        return { ok: false, msg: `[중복 발급 리셋 100% 차단!] 여권(${passportId})의 당월 발급 널파이어(${issNf.slice(0, 12)}...)가 이미 소각되어 두 번째 500만 원 지갑 개설이 거부되었습니다.` };
+        return {
+          ok: false,
+          code: "DUPLICATE_ISSUE",
+          passportId,
+          issNfPrefix: issNf.slice(0, 12),
+          msg: `[중복 발급 리셋 100% 차단!] 여권(${passportId})의 당월 발급 널파이어(${issNf.slice(0, 12)}...)가 이미 소각되어 두 번째 500만 원 지갑 개설이 거부되었습니다.`,
+        };
       }
       this.burnedIssuanceNfs.add(issNf);
       const rClient = randBytes(32); // Pure client randomness (FIU never sees rClient!)
       this.amlWallet = { passportId, rClient, step: 0, cumKrw: 0 };
-      return { ok: true, msg: `[발급 성공] 여권 발급 도장(${issNf.slice(0, 12)}...) 소각 완료 + FIU도 모르는 256비트 클라이언트 난수 소비 시드(r_client) 은닉 서명 개설!` };
+      return {
+        ok: true,
+        code: "ISSUED",
+        passportId,
+        issNfPrefix: issNf.slice(0, 12),
+        msg: `[발급 성공] 여권 발급 도장(${issNf.slice(0, 12)}...) 소각 완료 + FIU도 모르는 256비트 클라이언트 난수 소비 시드(r_client) 은닉 서명 개설!`,
+      };
     }
 
     spendAML(amountKrw) {
-      if (!this.amlWallet) return { ok: false, msg: "먼저 월간 익명 한도 토큰을 발급받으세요." };
+      if (!this.amlWallet) return { ok: false, code: "NO_WALLET", msg: "먼저 월간 익명 한도 토큰을 발급받으세요." };
       if (this.amlWallet.cumKrw + amountKrw > 5000000) {
-        return { ok: false, msg: `[쪼개기(Smurfing) 차단!] 누적 요청액 ${(this.amlWallet.cumKrw + amountKrw).toLocaleString()}원 > 월 무영장 한도 5,000,000원 초과!` };
+        return {
+          ok: false,
+          code: "SMURFING_BLOCKED",
+          requestedTotal: this.amlWallet.cumKrw + amountKrw,
+          msg: `[쪼개기(Smurfing) 차단!] 누적 요청액 ${(this.amlWallet.cumKrw + amountKrw).toLocaleString()}원 > 월 무영장 한도 5,000,000원 초과!`,
+        };
       }
       const spNf = toHex(ngaPrf(this.amlWallet.rClient, "SPEND|2026-12|" + this.amlWallet.step, 16));
       this.burnedSpendNfs.add(spNf);
       this.amlWallet.step++;
       this.amlWallet.cumKrw += amountKrw;
-      return { ok: true, msg: `[익명 승인 #${this.amlWallet.step}] ${amountKrw.toLocaleString()}원 결제 완료 (누적 ${this.amlWallet.cumKrw.toLocaleString()} / 5,000,000원, 널파이어 ${spNf.slice(0, 12)}...)` };
+      return {
+        ok: true,
+        code: "SPENT",
+        step: this.amlWallet.step,
+        amountKrw,
+        cumKrw: this.amlWallet.cumKrw,
+        spNfPrefix: spNf.slice(0, 12),
+        msg: `[익명 승인 #${this.amlWallet.step}] ${amountKrw.toLocaleString()}원 결제 완료 (누적 ${this.amlWallet.cumKrw.toLocaleString()} / 5,000,000원, 널파이어 ${spNf.slice(0, 12)}...)`,
+      };
     }
 
     runFIUPassportEnumerationAttack() {

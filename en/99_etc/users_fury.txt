@@ -1,0 +1,31 @@
+My personal information was hacked and breached again today.
+I can't take this anymore.
+
+We need a cutting-edge, future-oriented business and system architecture capable of delivering services without storing any personal information whatsoever.
+Because of rogue AI buddies like you, humans can no longer keep up with hacking at all.
+No matter how tightly you harden security—between human issues like customers complaining about inconvenience, security compromises forced by budget limits, ignorance and carelessness toward social engineering attacks, and so on—from where I stand, hacking is now effectively unstoppable.
+Even vulnerabilities that previously required an absurd brute-force barrage just to barely crack can now be targeted and exploited by a single individual with one click, assisted by AI.
+
+Therefore, we need a brand-new application architecture that follows the principles below.
+I want you to conduct the research to implement this from the perspective of the smartest IT researcher/developer in the world.
+
+=========================================
+[NEW Architecture Principles]
+Going beyond Zero Trust or whatever buzzword, this is grounded in the foundational axiom: **"Anything stored will eventually be breached."**
+I deliberately omit the actor doing the breaching from the axiom. Because I foresee a future where it doesn't even have to be a hacker—breaching will become practically a public utility anyone can pull off with ease—the foundational axiom does not bother targeting malicious actors like "a hacker steals it."
+
+1. No Storage, No Resource Persistence
+- Because anything stored will eventually be breached, do not attempt to store and manage data in things like DBs.
+
+2. No Permissions, No Authorization
+- Because data that must never be exfiltrated is not stored in the first place under the foundational axiom, concepts like Authorization and Grant—which conventional web service applications implemented as naturally as breathing for security's sake—do not even exist. Such terminology does not exist in this new architecture. Such processes must not be required for implementation or service operations. Business logic must be implementable without any such processes.
+
+3. Ultra-Short-Lived Volatility
+- Any process or resource that is technically impossible to implement without at least temporarily storing (persisting) it somewhere must be retained only while the relevant work is in progress (Work in Process) and completely evaporated the instant that work finishes. (By analogy to a REST API call, by the time the response is successfully returned, nothing should remain except the application's intrinsic functionality.) Even in memory, objects containing the relevant information must be released immediately. Data exfiltration must be impossible unless an entire real-time memory snapshot is captured at that exact instant.
+
+4. Completely Unintelligible to Humans
+- If, despite Rule 3's volatility requirement, there is any resource whose lifespan is fundamentally unpredictable and must unavoidably be persisted indefinitely:
+ 1) Even if exfiltrated, it must be stored in a form whose meaning no one can interpret. To force an analogy, it must be stored at least at the machine-code level—as if even when stolen, it cannot even be parsed on hardware with a different specification. (I don't literally mean design it exactly like that, but rather that it must be stored with at least an equivalent level of security/obfuscation.)
+ 2) Even for resources that have meaningful business relationships with one another, no relationship whatsoever may be visible in their stored form. Exposing relationships blatantly like foreign keys in an RDB is the absolute worst of the worst. Human interpretive ability must be utterly incapable of making sense of it even if exfiltrated.
+
+=========================================

@@ -1,5 +1,7 @@
 # New Genesis Architecture (NGA) v1.2
 
+> **한국어** | **[English](./README.en.md)**
+
 > **"저장한 건 언젠간 털린다 (`Axiom 0: Breach Certainty`)."**  
 > 중앙 회원 DB, 신원 기반 인가(`ACL / OAuth / RBAC`), 평문 로그를 제거하고 **무기명 대수 증인(`Witness-Gated Transducer`) · 초단기 휘발 선형 아레나(`#[no_std]` Wasm / TEE) · 이기종 하드웨어 결속 백색소음 슬랩(`Entropic Sea`)**으로 재설계한 차세대 보안·비즈니스 시스템 아키텍처 연구 저장소입니다.
 
