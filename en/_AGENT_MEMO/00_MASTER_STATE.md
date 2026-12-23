@@ -57,9 +57,12 @@
 
 ## 3. Immediate Next Action Plan for Future Sessions
 
-1. **[All Core Phases Complete — Phases 1–6 & Hardening Stages 1–3 Finalized]**: The canonical `v1.2` architecture specification, actual `06_poc_prototype/` code patch synchronization, and `GitHub Pages` static WebAssembly web demo are all complete.
-2. **[Optional Follow-Up Extension Tracks (Initiate upon User Request)]**:
-   - Multi-physical-host (Docker / multi-node TCP·RDMA) 4-node distributed `3-of-4 CP / 2-of-4 AP` real-network benchmark, or actual Rust/Circom/Halo2 compilation and mobile/browser Wasm Prover benchmarking of the unified `BLS12-381 Groth16 / FFLONK` circuit (`~32,000` constraints).
+1. **[All Core Phases Complete — Phases 1–6, Hardening Stages 1–3 & Consumer Showcase App `GhostPad` Complete (`2026-12-24`)]**:
+   - Alongside the canonical `v1.2` architecture specification, `06_poc_prototype/` code synchronization, and the developer `GitHub Pages` WebAssembly Lab (`06_poc_prototype/web_demo/`), built **`GhostPad` (`06_poc_prototype/web_demo/ghostpad/`, `3,391 B` `ghostpad_wip.wasm`)**—a genuinely usable zero-trace white-noise notepad demo allowing non-technical users to experience all 4 NGA principles with a live Hacker X-Ray view.
+   - Resolved the duplicate push-trigger race between `.github/workflows/pages.yml` and `static.yml` and staged both `/` (`/ghostpad/`) and legacy `/06_poc_prototype/web_demo/` paths.
+2. **[Kept Candidate App & Optional Follow-Up Extension Tracks (Initiate upon User Request)]**:
+   - **[Kept App Concept #3]**: **`ZeroVault` (0-Byte Stateless Deterministic Password Synthesizer)** — kept on hold per user decision for potential future showcase expansion.
+   - **[System Extension Track]**: Multi-physical-host (Docker / multi-node TCP·RDMA) 4-node distributed `3-of-4 CP / 2-of-4 AP` real-network benchmark, or actual Rust/Circom/Halo2 compilation and mobile/browser Wasm Prover benchmarking of the unified `BLS12-381 Groth16 / FFLONK` circuit (`~32,000` constraints).
 
 ---
 

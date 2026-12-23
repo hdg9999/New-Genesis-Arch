@@ -57,9 +57,12 @@
 
 ## 3. 다음 세션 즉시 착수 지침 (Next Action Plan)
 
-1. **[전 과정 완료 — Phases 1~6 & Hardening Stages 1~3 완결]** 아키텍처 `v1.2` 정본, `06_poc_prototype/` 실제 코드 패치 동기화 및 `GitHub Pages` 정적 WebAssembly 웹 데모 구축이 모두 완료되었다.
-2. **[후속 확장 가능 트랙 (사용자 요청 시 착수)]**:
-   - 다중 물리 호스트(Docker/멀티노드 TCP·RDMA) 기반 4-노드 분산 `3-of-4 CP / 2-of-4 AP` 실네트워크 벤치마크, 또는 실제 `BLS12-381 Groth16 / FFLONK` 통합 회로(`~32,000` 제약) Rust/Circom/Halo2 컴파일 및 모바일/브라우저 Wasm Prover 실측.
+1. **[전 과정 완료 — Phases 1~6, Hardening Stages 1~3 & 일반인 체감 앱 `GhostPad` 구축 완료 (`2026-12-24`)]**:
+   - 아키텍처 `v1.2` 정본, `06_poc_prototype/` 실제 코드 패치 동기화, 개발자용 `GitHub Pages` WebAssembly 실습실(`06_poc_prototype/web_demo/`)에 더해, **비전공 일반인도 4대 원칙(무DB·무인가 다중바닥·Wasm 즉시 휘발·`1MB` 분산 백색소음 무관계성)을 직접 사용하며 체감할 수 있는 유령 메모장 데모 앱(`06_poc_prototype/web_demo/ghostpad/`, `3,391 B` `ghostpad_wip.wasm`)** 구현 완료.
+   - GitHub Actions `pages.yml`과 `static.yml` 중복 트리거 경쟁 해소 및 루트(`/`, `/ghostpad/`) + 레거시 경로(`/06_poc_prototype/web_demo/`) 동시 호환 구성 완료.
+2. **[후속 킵(Keep) 아이템 및 확장 가능 트랙 (사용자 요청 시 착수)]**:
+   - **[Keep 후보 앱 #3]**: **저장량 `0 Bytes` '무저장 기억 합성 패스워드 지갑 (`ZeroVault`)'** — 비밀번호를 저장하지 않고 기억 문구 + 서비스명으로부터 Wasm 아레나에서 즉석 합성 후 `0x00` 증발시키는 두 번째 일반인 체감 데모 앱 (사용자 지시로 아이디어 킵).
+   - **[시스템 확장 트랙]**: 다중 물리 호스트(Docker/멀티노드 TCP·RDMA) 기반 4-노드 분산 `3-of-4 CP / 2-of-4 AP` 실네트워크 벤치마크, 또는 실제 `BLS12-381 Groth16 / FFLONK` 통합 회로(`~32,000` 제약) Rust/Circom/Halo2 컴파일 및 모바일/브라우저 Wasm Prover 실측.
 
 ---
 

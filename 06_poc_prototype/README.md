@@ -14,6 +14,7 @@
 | [entropic_sea_engine.py](./entropic_sea_engine.py) | **단일 호스트 5-Plane 대수·쿼럼 기능 에뮬레이터 (`v1.2`)**. 256비트 안전 소수 순환군 기반 **`Threshold VOPRF`(Chaum-Pedersen `DLEQ` 비잔틴 오염 노드 배제)** & **Feldman 검증 가능 `MPSS`**(`P39`), **`t+1 = 14` 다항식 교차 합의** 및 만료 TTL 좀비 코인 차단(`P30`), **불변 읽기(`2-of-4 AP`) vs 상태 소각(`3-of-4 CP` 1-RTT 쿼럼 시퀀서 + RFC 9458 독립 멱등 태그)**(`P38`), 다중 스트라이프 `DRC` & `Sea-RLN` + 배치 사전 병합(`P29`), 12어절(`128b`) 강제 시드 + `Horizon 3`(60개월) 보호자 복구(`P41`), **발급-소비 은닉 분리 `Platypus-Sea` AML**(`P43`)을 구현한다. |
 | [run_all_verifications.py](./run_all_verifications.py) | 전체 기능·적대적 공격·인터리빙·유저 RAM 스캔·디스크 통계 검사를 일괄 실행하고 Clopper-Pearson 95% 신뢰상한이 병기된 [forensic_verification_report.json](./artifacts/forensic_verification_report.json)을 생성한다. |
 | [`web_demo/`](./web_demo/index.html) | **서버 유지비 `$0` 순수 정적 `GitHub Pages` 인터랙티브 WebAssembly 실습실**. 브라우저 내부에서 실제 `nga_wip_cell.wasm`(`2,667 B`)을 로드하여 ① `Entropic Sea` & `AP/CP` 장애 스위치, ② `Sea-RLN` 6번째 스팸 보증금 즉시 처형 & FIU 여권 전수 대입 방어, ③ `512B Sphinx-SURB` 역할별 QR 스캐너, ④ `일반 JS 평문 잔류 vs NGA Wasm 64KB 0x00 증발` 및 브라우저 `<input>` 물리 한계(`P36`)를 실시간 체험할 수 있다. |
+| [`build_ghostpad_wasm.py`](./build_ghostpad_wasm.py) / [`web_demo/ghostpad/`](./web_demo/ghostpad/index.html) | **일반인 체감용 백색소음 유령 메모장(`GhostPad`) 홍보 데모 앱**. `3,391 Bytes` 순수 `#[no_std]` Wasm 바이너리(`ghostpad_wip.wasm`, `SHA-256: 42bc95313bb3...`) 내부에서 2,048라운드 `ChaCha20` 스폰지 키·슬롯 파생과 `RFC 8439 ChaCha20-Poly1305` AEAD 검증 후 복호화 및 `64KB` 아레나 즉시 `0x00` 증발을 수행하며, 메모를 `1,048,576 Bytes`(`1.00 MB`) 고정 백색소음 바다 전역의 64개 조각으로 분산 용해해 **무로그인·무목록·다중 바닥 은닉**과 **해커 시점 실시간 X-Ray**를 체감할 수 있다. |
 
 ---
 

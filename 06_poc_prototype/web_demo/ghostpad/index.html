@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>유령 메모장 (GhostPad)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Minimal Notepad Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="icon-btn" id="btnOpenMenu" aria-label="Menu" title="메뉴 열기">
+          ☰
+        </button>
+        <div class="brand-wrap">
+          <span class="brand-emoji" aria-hidden="true">👻</span>
+          <h1 data-i18n="brandTitle">유령 메모장</h1>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-lang="ko">한국어</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button type="button" class="help-icon-btn" id="btnOpenHelp" aria-label="Help" title="도움말">
+          ?
+        </button>
+      </div>
+    </header>
+
+    <!-- 1. Main Warning Notice -->
+    <div class="demo-banner" data-i18n="demoNotice"></div>
+
+    <!-- 2. Main Notepad Panel -->
+    <main class="notepad-card">
+      <!-- Memory Key Row -->
+      <div class="witness-row">
+        <label class="witness-label" for="witnessInput" data-i18n="witnessLabel">기억 열쇠</label>
+        <div class="witness-input-wrap">
+          <input
+            type="text"
+            id="witnessInput"
+            autocomplete="off"
+            spellcheck="false"
+            maxlength="120"
+            placeholder="메모를 꺼내거나 저장할 나만의 문구 입력 (예: 오늘의 일기)"
+          />
+          <button type="button" class="mask-btn" id="btnMaskWitness" title="열쇠 문구 가리기 / 보이기">👁️</button>
+        </div>
+        <button type="button" class="btn btn-open" id="btnOpenCoord" data-i18n="btnUnlockOpen">열기</button>
+      </div>
+
+      <!-- Subtle 1-Line Status & Auto-Lock Countdown -->
+      <div class="status-line">
+        <span id="coordStatusText"></span>
+        <span class="countdown-pill" id="countdownPill" style="display: none;"></span>
+      </div>
+
+      <!-- Memo Body + Lock Curtain -->
+      <div class="editor-stage">
+        <textarea id="memoEditor" spellcheck="false" placeholder="메모를 입력하세요..."></textarea>
+        <div class="editor-statusbar">
+          <span id="byteGaugeText">0 B</span>
+        </div>
+
+        <div class="vaporized-curtain hidden" id="vaporizedCurtain">
+          <div class="lock-icon" aria-hidden="true">🔒</div>
+          <h3 data-i18n="lockedCurtainTitle">잠금됨</h3>
+          <p data-i18n="lockedCurtainDesc"></p>
+          <button type="button" class="btn btn-ghost-sm" id="btnNewBlankNote" data-i18n="btnNewBlankNote">
+            빈 메모장 열기
+          </button>
+        </div>
+      </div>
+
+      <!-- Save / Lock / Delete Buttons -->
+      <div class="action-row">
+        <button type="button" class="btn btn-save" id="btnSaveSea">
+          <span data-i18n="btnSaveSea">저장</span>
+          <kbd>Ctrl+S</kbd>
+        </button>
+        <button type="button" class="btn btn-lock" id="btnVaporizeLock">
+          <span data-i18n="btnVaporizeLock">잠금</span>
+          <kbd>Esc</kbd>
+        </button>
+        <button type="button" class="btn btn-delete" id="btnDissolveDelete" data-i18n="btnDissolveDelete">
+          삭제
+        </button>
+      </div>
+
+      <div class="toast-msg" id="toastMsg"></div>
+
+      <!-- Vaporization Options & .sea Controls -->
+      <div class="options-footer">
+        <div class="options-group">
+          <label class="ctrl-item">
+            <span data-i18n="autoLockLabel">자동 증발</span>
+            <select id="autoLockSelect">
+              <option value="30" data-i18n="autoLock30">30초 미입력</option>
+              <option value="60" selected data-i18n="autoLock60">1분 미입력</option>
+              <option value="180" data-i18n="autoLock180">3분 미입력</option>
+              <option value="0" data-i18n="autoLockOff">끄기</option>
+            </select>
+          </label>
+
+          <label class="ctrl-item">
+            <input type="checkbox" id="chkTabBlurLock" />
+            <span data-i18n="tabBlurLockLabel">탭 전환 시 즉시 증발</span>
+          </label>
+        </div>
+
+        <div class="options-group">
+          <label class="ctrl-item">
+            <input type="checkbox" id="chkPersistSea" checked />
+            <span data-i18n="persistToggleLabel">브라우저에 바다(.sea) 유지</span>
+          </label>
+
+          <div class="sea-btn-group">
+            <button type="button" class="btn-tool" id="btnExportSea" data-i18n="btnExportSea">.sea 내보내기</button>
+            <button type="button" class="btn-tool" id="btnImportSea" data-i18n="btnImportSea">.sea 불러오기</button>
+            <button type="button" class="btn-tool" id="btnResetSea" data-i18n="btnResetSea">초기화</button>
+            <input type="file" id="seaFileInput" accept=".sea,application/octet-stream" style="display: none;" />
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== SIDE MENU DRAWER ==================== -->
+  <div class="drawer-backdrop hidden" id="drawerBackdrop">
+    <aside class="side-drawer" role="dialog" aria-label="Side menu">
+      <div class="drawer-header">
+        <strong data-i18n="sideMenuTitle">메뉴</strong>
+        <button type="button" class="close-x-btn" id="btnCloseMenu" aria-label="Close menu">✕</button>
+      </div>
+
+      <div class="drawer-section">
+        <div class="drawer-section-label" data-i18n="sideSectionTest">데모 데이터</div>
+        <button type="button" class="drawer-primary-btn" id="btnSetupTestMemos" data-i18n="btnSetupTestMemos">
+          🧪 테스트 메모 세팅
+        </button>
+        <p class="drawer-hint" data-i18n="sideTestDesc"></p>
+
+        <div class="test-presets-box hidden" id="testPresetsBox">
+          <div class="test-presets-label" data-i18n="sideTestListTitle"></div>
+          <button type="button" class="drawer-item-btn" id="btnPreset1" data-i18n="preset1Btn"></button>
+          <button type="button" class="drawer-item-btn secret-item" id="btnPreset2" data-i18n="preset2Btn"></button>
+          <button type="button" class="drawer-item-btn" id="btnPresetRandom" data-i18n="preset3Btn"></button>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <div class="drawer-section-label" data-i18n="sideSectionInspect">원리 &amp; 보안 검증</div>
+        <button type="button" class="drawer-item-btn" id="sideBtnOpenGuide" data-i18n="sideBtnOpenGuide"></button>
+        <button type="button" class="drawer-item-btn" id="sideBtnOpenXray" data-i18n="sideBtnOpenXray"></button>
+        <a class="drawer-link-btn" href="../index.html" data-i18n="sideLinkTechLab"></a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== ? HELP & HACKER X-RAY POPUP MODAL ==================== -->
+  <div class="modal-backdrop hidden" id="helpModalBackdrop">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitleEl">
+      <div class="modal-header">
+        <h2 id="modalTitleEl" data-i18n="modalTitle">유령 메모장 원리 &amp; 해커의 시선</h2>
+        <button type="button" class="close-x-btn" id="btnCloseHelp" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="modal-tab active" data-mtab="guide" data-i18n="modalTabGuide"></button>
+        <button type="button" class="modal-tab" data-mtab="xray" data-i18n="modalTabXray"></button>
+        <button type="button" class="modal-tab" data-mtab="compare" data-i18n="modalTabCompare"></button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Modal Tab 1: Guided Tour & Help -->
+        <section class="modal-pane active" id="modalPaneGuide">
+          <div class="info-card">
+            <h3 data-i18n="guideIntroTitle"></h3>
+            <p class="pre-line" data-i18n="guideIntroDesc"></p>
+          </div>
+
+          <div class="info-card highlight-card">
+            <h3 data-i18n="guideCourseTitle"></h3>
+            <div class="step-card" data-i18n-html="guideStep1"></div>
+            <div class="step-card" data-i18n-html="guideStep2"></div>
+            <div class="step-card" data-i18n-html="guideStep3"></div>
+            <button type="button" class="btn btn-open" style="margin-top: 10px; width: 100%;" id="btnRunTestFromModal" data-i18n="btnRunTestFromModal"></button>
+          </div>
+        </section>
+
+        <!-- Modal Tab 2: Hacker's X-Ray Live View -->
+        <section class="modal-pane" id="modalPaneXray">
+          <p class="modal-subdesc" data-i18n="xraySubtitle"></p>
+
+          <div class="noise-box">
+            <div class="noise-box-top">
+              <span data-i18n="canvasTitle"></span>
+              <span class="pill-tag" data-i18n="canvasBadgeFixed"></span>
+            </div>
+            <div class="noise-canvas-wrap">
+              <canvas id="seaNoiseCanvas" width="128" height="128"></canvas>
+              <p class="noise-caption" id="noiseCaption"></p>
+            </div>
+          </div>
+
+          <div class="xray-metrics">
+            <div class="xm-card">
+              <div class="xm-label" data-i18n="mSizeLabel"></div>
+              <div class="xm-val" id="xmSizeVal">1,048,576 B</div>
+              <div class="xm-sub" data-i18n="mSizeSub"></div>
+            </div>
+            <div class="xm-card">
+              <div class="xm-label" data-i18n="mCountLabel"></div>
+              <div class="xm-val cyan" data-i18n="mCountVal"></div>
+              <div class="xm-sub" data-i18n="mCountSub"></div>
+            </div>
+            <div class="xm-card">
+              <div class="xm-label" data-i18n="mPlainLabel"></div>
+              <div class="xm-val" id="xmPlainVal">0건</div>
+              <div class="xm-sub">Cookie / localStorage: 0 B</div>
+            </div>
+            <div class="xm-card">
+              <div class="xm-label" data-i18n="mPurityLabel"></div>
+              <div class="xm-val" id="xmPurityVal">99.998%</div>
+              <div class="xm-sub">Shannon ~7.9998 / 8.0000</div>
+            </div>
+          </div>
+
+          <div class="wasm-monitor">
+            <h3 data-i18n="wasmBoxTitle"></h3>
+            <div class="wasm-status-pill" id="wasmCleanStatus"></div>
+            <div class="wasm-hex-label" data-i18n="wasmHexCaption"></div>
+            <div class="mini-hex-strip" id="wasmHexStrip"></div>
+            <button type="button" class="btn-tool full-btn" id="btnRunAttack" data-i18n="btnRunAttack"></button>
+            <div class="attack-log" id="attackLogBox"></div>
+          </div>
+        </section>
+
+        <!-- Modal Tab 3: Comparison & Technical Disclosure -->
+        <section class="modal-pane" id="modalPaneCompare">
+          <h3 class="rose-heading" data-i18n="normalCompareTitle"></h3>
+          <div class="leak-list">
+            <div class="leak-item">
+              <h4 data-i18n="normalLeak1Title"></h4>
+              <p data-i18n="normalLeak1Desc"></p>
+            </div>
+            <div class="leak-item">
+              <h4 data-i18n="normalLeak2Title"></h4>
+              <p data-i18n="normalLeak2Desc"></p>
+            </div>
+            <div class="leak-item">
+              <h4 data-i18n="normalLeak3Title"></h4>
+              <p data-i18n="normalLeak3Desc"></p>
+            </div>
+          </div>
+
+          <pre class="leak-code-dump" id="normalSimDump"></pre>
+
+          <div class="info-card" style="margin-top: 14px;">
+            <h3 data-i18n="honestyTitle"></h3>
+            <div class="honesty-body" data-i18n-html="honestyBody"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="./ghostpad_engine.js"></script>
+  <script src="./i18n.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

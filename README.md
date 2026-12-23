@@ -31,7 +31,8 @@
   - 순수 Wasm v1 어셈블 **`2,667 Bytes` `RFC 8439 ChaCha20-Poly1305` `#[no_std]` 선형 아레나 트랜스듀서** ([build_wasm_transducer.py](./06_poc_prototype/build_wasm_transducer.py))
   - `AP/CP` 이중 일관성 쿼럼 · `DLEQ Threshold VOPRF` · 다중 스트라이프 `DRC/Sea-RLN` · 비연결 `Platypus-Sea` 엔진 ([entropic_sea_engine.py](./06_poc_prototype/entropic_sea_engine.py))
   - Win32 실시간 프로세스 유저 메모리 카나리 스캐너 ([win32_ram_forensics.py](./06_poc_prototype/win32_ram_forensics.py)) 및 검증 리포트 ([forensic_verification_report.json](./06_poc_prototype/artifacts/forensic_verification_report.json))
-- **[인터랙티브 WebAssembly 웹 데모 (`06_poc_prototype/web_demo/`)](./06_poc_prototype/web_demo/index.html)** — 백엔드 비용 `$0`, 외부 CDN `0개`, 쿠키/로컬스토리지 `0 Bytes`
+- **[👻 일반인 체감용 데모 앱: 유령 메모장 `GhostPad` (`06_poc_prototype/web_demo/ghostpad/`)](./06_poc_prototype/web_demo/ghostpad/index.html)** — 회원가입·메모 목록·"틀린 비밀번호" 판정이 존재하지 않으며, `3,391 Bytes` `#[no_std]` `RFC 8439 ChaCha20-Poly1305` Wasm과 `1.00 MB` 고정 백색소음 슬랩(`Entropic Sea`) 및 해커 시점 X-Ray 비교 화면을 갖춘 실사용형 웹 메모장 데모
+- **[🔬 개발자용 인터랙티브 WebAssembly 실습실 (`06_poc_prototype/web_demo/`)](./06_poc_prototype/web_demo/index.html)** — 백엔드 비용 `$0`, 외부 CDN `0개`, 쿠키/로컬스토리지 `0 Bytes`
 - 단계별 개발자 눈높이 요약 브리핑: [1차](./briefings/BRIEFING_01_Foundations.md) · [2차](./briefings/BRIEFING_02_Entropic_Sea.md) · [3차](./briefings/BRIEFING_03_Zero_Residue_WIP.md) · [4차](./briefings/BRIEFING_04_Zero_Client_and_Workflows.md) · [5차](./briefings/BRIEFING_05_Legal_Compliance_and_AML.md) · [6차](./briefings/BRIEFING_06_Master_Architecture_and_Forensic_PoC.md) · [7차](./briefings/BRIEFING_07_Self_Retrospective_Audit.md) · [8차](./briefings/BRIEFING_08_Peer_Review_Guide.md) · [9차](./briefings/BRIEFING_09_Second_Retrospective_and_v1.2.md) · **[10차 (Stage 3 최종)](./briefings/BRIEFING_10_Stage3_Patched_PoC_and_Web_Demo.md)**
 
 ---

@@ -75,6 +75,28 @@ body {
   gap: 8px;
 }
 
+.ghostpad-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  font-family: var(--sans);
+  font-size: 0.81rem;
+  font-weight: 800;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #059669, #0284c7);
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(56, 189, 248, 0.24);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.ghostpad-cta:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+
 .lang-switch {
   display: inline-flex;
   align-items: center;

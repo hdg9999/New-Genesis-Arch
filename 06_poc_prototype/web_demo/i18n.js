@@ -20,6 +20,7 @@
       text: {
         heroTitle: "New Genesis Architecture (NGA) v1.2 — Interactive Lab",
         heroSubtitle: "\"저장한 건 언젠간 털린다\" — 무회원DB · 무신원인가 · Wasm 즉시 휘발 · 백색소음 영속 아키텍처 실증 데모",
+        btnOpenGhostPad: "👻 일반인 체감 앱: 유령 메모장 열기 →",
         badgeStatic: "$0 Static GitHub Pages",
 
         tab1Title: "1. Entropic Sea & 쿼럼",
@@ -264,6 +265,7 @@
       text: {
         heroTitle: "New Genesis Architecture (NGA) v1.2 — Interactive Lab",
         heroSubtitle: "\"Anything stored will eventually be breached\" — No User DB · Identityless Authorization · Instant Wasm Vaporization · White-Noise Persistence Demo",
+        btnOpenGhostPad: "👻 Consumer App Demo: Open GhostPad →",
         badgeStatic: "$0 Static GitHub Pages",
 
         tab1Title: "1. Entropic Sea & Quorum",

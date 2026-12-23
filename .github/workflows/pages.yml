@@ -1,4 +1,4 @@
-name: Deploy NGA v1.2 Interactive WebAssembly Demo to GitHub Pages
+name: Deploy NGA v1.2 WebAssembly Demo & GhostPad to GitHub Pages
 
 on:
   push:
@@ -24,13 +24,20 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Stage GitHub Pages site (`/` -> web_demo & `/ghostpad/`, plus legacy `/06_poc_prototype/web_demo/` alias)
+        run: |
+          mkdir -p _site/06_poc_prototype/web_demo
+          cp -r 06_poc_prototype/web_demo/. _site/
+          cp -r 06_poc_prototype/web_demo/. _site/06_poc_prototype/web_demo/
+          touch _site/.nojekyll
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload static WebAssembly demo (`06_poc_prototype/web_demo`)
+      - name: Upload static WebAssembly site (`_site`)
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "06_poc_prototype/web_demo"
+          path: "_site"
 
       - name: Deploy to GitHub Pages
         id: deployment
